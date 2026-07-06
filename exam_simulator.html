@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P5 Electricity and Magnetism — Cambridge IGCSE Physics Study Guide — Exam Simulator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f7fa; color: #1a1a1a; line-height: 1.6; }
+  .header { background: #1a3c5e; color: white; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; }
+  .header h1 { font-size: 22px; }
+  .timer { font-size: 28px; font-weight: 700; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .timer.warning { color: #ff9800; }
+  .timer.danger { color: #ff4444; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .exam-info {
+    background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center;
+  }
+  .exam-info .stat { display: inline-block; margin: 0 16px; }
+  .exam-info .stat-val { font-size: 24px; font-weight: 700; color: #2a5f8f; }
+  .exam-info .stat-label { font-size: 12px; color: #888; }
+  .q-card {
+    background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .q-card .q-header { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  .q-card .q-num { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .q-card .q-marks { font-size: 12px; color: #2a5f8f; font-weight: 600; }
+  .q-card .q-text { font-size: 16px; margin-bottom: 12px; }
+  .q-card textarea {
+    width: 100%; min-height: 100px; padding: 12px; border: 2px solid #e0e0e0;
+    border-radius: 8px; font-family: inherit; font-size: 14px; resize: vertical;
+  }
+  .q-card textarea:focus { border-color: #2a5f8f; outline: none; }
+  .answer-reveal {
+    margin-top: 12px; padding: 12px 16px; background: #f0faf0;
+    border-left: 3px solid #2d8a4e; border-radius: 4px; font-size: 14px;
+    display: none; white-space: pre-wrap;
+  }
+  .answer-reveal.show { display: block; }
+  .controls { text-align: center; margin: 24px 0; }
+  .controls button {
+    padding: 12px 32px; border: none; border-radius: 8px; font-size: 16px;
+    font-weight: 600; cursor: pointer; margin: 0 8px;
+  }
+  .btn-start { background: #2a5f8f; color: white; }
+  .btn-start:hover { background: #1a3c5e; }
+  .btn-submit { background: #2d8a4e; color: white; }
+  .btn-submit:hover { background: #1d6a3e; }
+  .btn-show { background: #e0e0e0; color: #333; }
+  .btn-show:hover { background: #d0d0d0; }
+  .hidden { display: none; }
+  .results {
+    background: white; border-radius: 12px; padding: 32px; text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .results h2 { font-size: 28px; margin-bottom: 16px; }
+  .results .time-taken { font-size: 18px; color: #555; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>P5 Electricity and Magnetism — Cambridge IGCSE Physics Study Guide — Exam Simulator</h1>
+  <div class="timer" id="timer">--:--</div>
+</div>
+<div class="container">
+  <div class="exam-info" id="examInfo">
+    <div class="stat"><div class="stat-val" id="totalQ">-</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-val" id="totalM">-</div><div class="stat-label">Total Marks</div></div>
+    <div class="stat"><div class="stat-val" id="timeLimit">-</div><div class="stat-label">Minutes</div></div>
+    <div style="margin-top:16px;">
+      <button class="btn-start" id="btnStart" onclick="startExam()">Start Exam</button>
+    </div>
+  </div>
+  <div id="questionsArea" class="hidden"></div>
+  <div id="submitArea" class="hidden controls">
+    <button class="btn-submit" onclick="submitExam()">Submit &amp; View Answers</button>
+  </div>
+  <div id="resultsArea" class="hidden"></div>
+</div>
+<script>
+const EXAM = {"title": "P5 Electricity and Magnetism \u2014 Cambridge IGCSE Physics Study Guide", "timeMinutes": 45, "questions": [{"id": "Question P5.01", "question": "Copy and complete these sentences. There are two types of charge called ______ and ______. Two objects with the same charge will ______ and two objects with opposite charges will ______.", "answer": "There are two types of charge called positive and negative. Two objects with the same charge will repel and two objects with opposite charges will attract.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.02", "question": "Figure P5.03 shows a child&#x27;s hair standing on end after the child has been on a trampoline.\n(a) How does bouncing on the trampoline cause the child&#x27;s hair to become charged?\n(b) The individual hairs are repelling each other. What does this tell you?", "answer": "(a) As the child bounces, friction between the child&#x27;s body/feet and the trampoline surface causes electrons to be transferred, charging the child&#x27;s body and hair. (b) Since the hairs are repelling each other, this tells us that all the hairs have the same type of charge. Like charges repel, so the hairs push away from each other and stand on end.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.03", "question": "(a) What instrument is used to measure electric current?\n(b) How should it be connected in a circuit?\n(c) Draw its circuit symbol.", "answer": "(a) An ammeter is used to measure electric current. (b) It should be connected in series \u2014 in the same loop as the component whose current you want to measure. (c) The circuit symbol for an ammeter is a circle with the letter A inside: (A).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.04", "question": "A circuit is set up in which a cell makes an electric current flow through a lamp. Two ammeters are included, one to measure the current flowing into the lamp, the other to measure the current flowing out of the lamp.\n(a) Draw a circuit diagram to represent this circuit.\n(b) What can you say about the readings on the two ammeters?", "answer": "(a) The circuit diagram shows a cell connected in series with two ammeters (one before the lamp, one after) and a lamp. (b) The readings on the two ammeters will be identical. Current is not used up as it passes through a component \u2014 the same current flows into and out of the lamp.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.05", "question": "(a) What is the unit of electric current?\n(b) How many milliamps are there in 1 amp?\n(c) How many microamps are there in 1 amp?", "answer": "(a) The unit of electric current is the ampere (A). (b) There are 1000 milliamps (mA) in 1 amp. (c) There are 1 000 000 microamps (\u03bcA) in 1 amp.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.06", "question": "Which of the following equations shows the correct relationship between electrical units?\n- 1A = 1 C/s\n- 1C = 1 A/s\n- 1C = 1 A \u00d7 s (also written as A\u00b7s)", "answer": "The correct relationships are: 1A = 1 C/s (one ampere equals one coulomb per second) and equivalently 1C = 1 A \u00d7 s (one coulomb equals one ampere multiplied by one second). The equation 1C = 1A/s is incorrect.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.07", "question": "Calculate the missing values a\u2013d in Table P5.02. Show all your working.\n\n| Charge | Current | Time |\n|--------|---------|------|\n| 220 C | 2 A | a |\n| 57.6 C | b | 3 hours |\n| c | 0.5 A | 9 minutes |\n| 5.4 C | 70 mA | d |", "answer": "Using Q = I \u00d7 t:\n- (a) t = Q/I = 220 C \u00f7 2 A = 110 s\n- (b) I = Q/t = 57.6 C \u00f7 (3 \u00d7 3600 s) = 57.6 \u00f7 10800 = 0.00533 A \u2248 5.33 mA\n- (c) Q = I \u00d7 t = 0.5 A \u00d7 (9 \u00d7 60 s) = 0.5 \u00d7 540 = 270 C\n- (d) t = Q/I = 5.4 C \u00f7 0.070 A = 77.1 s (approximately 1 minute 17 seconds)", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.08", "question": "(a) Name the device used to measure voltage.\n(b) Copy the circuit diagram from Figure P5.09 and add a voltmeter to measure the voltage across the lamp.", "answer": "(a) A voltmeter is used to measure voltage (potential difference). (b) The voltmeter should be connected in parallel across the lamp \u2014 with one terminal connected to each side of the lamp.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.09", "question": "(a) What do the letters p.d. stand for?\n(b) What name is given to the p.d. across a cell or battery?\n(c) What unit is p.d. measured in?", "answer": "(a) p.d. stands for potential difference. (b) The p.d. across a cell or battery is called the electromotive force (e.m.f.). (c) Potential difference is measured in volts (V).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.10", "question": "A resistor has a p.d. of 12 V across it and a current of 2 A flowing through it. Calculate the resistance.", "answer": "Using R = V/I:\nR = 12 V \u00f7 2 A = 6 \u03a9", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.11", "question": "A lamp has a resistance of 15 \u03a9 and a current of 0.4 A flows through it. Calculate the p.d. across the lamp.", "answer": "Using V = I \u00d7 R:\nV = 0.4 A \u00d7 15 \u03a9 = 6 V", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.12", "question": "A heater has a resistance of 60 \u03a9 and a p.d. of 240 V across it. Calculate the current flowing through it.", "answer": "Using I = V/R:\nI = 240 V \u00f7 60 \u03a9 = 4 A", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.13", "question": "A 6 V battery drives a current of 3 A through a lamp. Calculate the resistance of the lamp.", "answer": "Using R = V/I:\nR = 6 V \u00f7 3 A = 2 \u03a9", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.14", "question": "A current of 0.25 A flows through a 100 \u03a9 resistor. Calculate the p.d. across it.", "answer": "Using V = I \u00d7 R:\nV = 0.25 A \u00d7 100 \u03a9 = 25 V", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.15", "question": "A filament lamp has a p.d. of 12 V across it when a current of 4 A flows through it. Calculate its resistance.", "answer": "Using R = V/I:\nR = 12 V \u00f7 4 A = 3 \u03a9", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.16", "question": "A wire has a resistance of 8 \u03a9. When a p.d. of 4 V is applied across it, what current flows?", "answer": "Using I = V/R:\nI = 4 V \u00f7 8 \u03a9 = 0.5 A", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.17", "question": "Write down an equation linking watts, volts and amps.", "answer": "Power (W) = Current (A) \u00d7 Voltage (V), or P = I \u00d7 V", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.18", "question": "Calculate the missing values a\u2013d in Table P5.05. Show all your working.\n\n| Voltage / V | Current / A | Power / P |\n|-------------|-------------|-----------|\n| 240 | 2 | a |\n| 12 | b | 60 |\n| c | 0.5 | 15 |\n| 120 | 80 | d |", "answer": "Using P = I \u00d7 V:\n- (a) P = I \u00d7 V = 2 \u00d7 240 = 480 W\n- (b) I = P/V = 60/12 = 5 A\n- (c) V = P/I = 15/0.5 = 30 V\n- (d) P = I \u00d7 V = 80 \u00d7 120 = 9600 W (9.6 kW)", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.19", "question": "A 12 V power supply pushes a current of 6.0 A through a resistor. At what rate is energy transferred to the resistor?", "answer": "Rate of energy transfer = Power = I \u00d7 V = 6.0 A \u00d7 12 V = 72 W", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.20", "question": "A tropical fish tank is fitted with an electric heater, which has a power rating of 50 W. The heater is connected to a 240 V supply. What current flows through the heater when it is switched on?", "answer": "Using P = I \u00d7 V, rearranged to I = P/V:\nI = 50 W \u00f7 240 V = 0.208 A \u2248 0.21 A", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.21", "question": "How much energy is transformed by an electric lamp in an hour if a current of 20 mA flows through it when it is connected to a 120 V supply?", "answer": "Using E = I \u00d7 V \u00d7 t:\n- I = 20 mA = 0.020 A\n- V = 120 V\n- t = 1 hour = 3600 s\n- E = 0.020 \u00d7 120 \u00d7 3600 = 8640 J (8.64 kJ)", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.22", "question": "Calculate the number of kWh of energy transferred by:\n(a) a 2.5 kW iron used for 2 hours\n(b) a 3 kW electric iron used for 30 minutes\n(c) a 100 W lamp used for 5 hours", "answer": "Using Energy (kWh) = Power (kW) \u00d7 Time (h):\n- (a) E = 2.5 kW \u00d7 2 h = 5 kWh\n- (b) E = 3 kW \u00d7 0.5 h = 1.5 kWh\n- (c) E = 0.1 kW \u00d7 5 h = 0.5 kWh", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.23", "question": "A 3 kW air conditioning unit used 216 kWh of electricity. Calculate how many days it was switched on for.", "answer": "Using E = P \u00d7 t, rearranged to t = E/P:\nt = 216 kWh \u00f7 3 kW = 72 hours = 3 days", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.24", "question": "Eshan recorded the readings on his family&#x27;s electricity meter at the beginning and end of one month. The readings were 990 987 and 991 013. Electricity costs 0.5 dirhams per unit. Calculate the cost of the electrical energy used by Eshan&#x27;s family in this month.", "answer": "- Units used = 991 013 \u2212 990 987 = 26 kWh\n- Cost = 26 \u00d7 0.5 = 13 dirhams", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.25", "question": "Use the information in Table P5.06 to work out the missing values a\u2013j. Assume that electricity costs 16p per unit.\n\n| Appliance | Power | Time | kWh/unit | Cost |\n|-----------|-------|------|----------|------|\n| Desktop computer | a | 3 hours | 1.3 | b |\n| Microwave oven | 870 W | c | 0.87 | d |\n| Television | e | 12 hours | 1.0 | f |\n| Energy efficient lamp | 9 W | g | 4.5 \u00d7 10\u207b\u00b2 | h |\n| Kettle | 2 kW | 3 minutes | i | j |", "answer": "- (a) P = E/t = 1.3 kWh \u00f7 3 h = 0.433 kW \u2248 433 W\n- (b) Cost = 1.3 \u00d7 16p = 20.8p\n- (c) t = E/P = 0.87 kWh \u00f7 0.87 kW = 1 hour\n- (d) Cost = 0.87 \u00d7 16p = 13.92p \u2248 13.9p\n- (e) P = E/t = 1.0 kWh \u00f7 12 h = 0.083 kW \u2248 83 W\n- (f) Cost = 1.0 \u00d7 16p = 16p\n- (g) t = E/P = 0.045 kWh \u00f7 0.009 kW = 5 hours\n- (h) Cost = 0.045 \u00d7 16p = 0.72p\n- (i) E = P \u00d7 t = 2 kW \u00d7 (3/60) h = 0.1 kWh\n- (j) Cost = 0.1 \u00d7 16p = 1.6p", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.26", "question": "Name three magnetic elements.", "answer": "The three magnetic elements are iron, cobalt, and nickel.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.27", "question": "What is the rule about whether magnetic poles repel or attract?", "answer": "Like poles repel (north-north or south-south), and unlike poles attract (north-south).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.28", "question": "Copy and complete Table P5.08.\n\n| Type of magnetic material | Description | Examples | Uses |\n|---------------------------|-------------|----------|------|\n| Hard | ? | ? | ? |\n| Soft | ? | ? | ? |", "answer": "| Type | Description | Examples | Uses |\n|------|-------------|----------|------|\n| Hard | Retains magnetism well, but difficult to magnetise in the first place | Hard steel | Permanent magnets, compass needles, loudspeaker magnets |\n| Soft | Easy to magnetise, but readily loses its magnetism | Soft iron | Cores for electromagnets, transformers, radio aerials |", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.29", "question": "Why is it better to make a permanent magnet from steel rather than iron?", "answer": "Steel is a hard magnetic material which retains its magnetism well once magnetised and is difficult to demagnetise. Iron is a soft magnetic material that loses its magnetism easily. A permanent magnet needs to keep its magnetism permanently, so steel is the better choice.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.30", "question": "(a) Sketch the field pattern around a bar magnet.\n(b) Someone has drawn the field pattern but forgotten to label the poles. Do the arrows point towards or away from the magnetic north pole?\n(c) When looking at a field pattern, how would you know where the magnetic field is strongest?\n(d) Where is the field strongest on a bar magnet?", "answer": "(a) The field pattern shows curved lines emerging from the north pole and curving around to enter the south pole, with lines closest together at the poles. (b) The arrows point away from the north pole (field lines come out of north poles and go into south poles). (c) The magnetic field is strongest where the field lines are closest together. (d) The field is strongest at the poles of the bar magnet \u2014 this is where the field lines are most concentrated.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.31", "question": "(a) What are the advantages of an electromagnet over a permanent magnet?\n(b) What does an electromagnet need that a permanent magnet does not?", "answer": "(a) The advantages of an electromagnet are: it can be switched on and off (by turning the current on/off), its strength can be varied (by changing the current), and its polarity can be reversed (by reversing the current direction). (b) An electromagnet needs an electric current (and therefore a power supply) to work, which a permanent magnet does not.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.32", "question": "Explain why, after walking on a nylon carpet, you may get a small shock when you touch a metal door handle.", "answer": "As you walk on the nylon carpet, friction between your shoes and the carpet causes electrons to be transferred. This gives your body a static electric charge. When you touch the metal door handle (a conductor connected to earth), the charge is rapidly discharged through your body to the handle, which you feel as a small electric shock.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.33", "question": "List three insulators and three conductors.", "answer": "- Three insulators: glass, plastic (polythene), rubber (or amber)\n- Three conductors: copper, iron (or steel), gold (or aluminium)", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question P5.34", "question": "(a) Copy and complete these sentences: When a polythene rod is rubbed with a cloth, electrons move from the ______ to the ______. This means the rod becomes ______ and the cloth becomes ______.\n(b) Draw a diagram similar to Figure P5.27 to show how an acetate rod becomes positively charged by losing electrons.\n(c) Write sentences similar to those you completed in Question P5.34a to explain how the acetate becomes charged.", "answer": "(a) When a polythene rod is rubbed with a cloth, electrons move from the cloth to the rod. This means the rod becomes negatively charged and the cloth becomes positively charged. (b) The diagram shows an acetate rod and cloth before rubbing (both neutral) and after rubbing (electrons transfer from rod to cloth, leaving the rod positive and cloth negative). (c) When an acetate rod is rubbed with a cloth, electrons move from the rod to the cloth. This means the rod becomes positively charged (lost electrons) and the cloth becomes negatively charged (gained electrons).\n\n---\n\n## Practice Exam Questions", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 1", "question": "A positively charged rod is suspended so it can move freely. A negatively charged rod is brought close to it. Identify what will happen to the positive rod.\nA \u2014 It will repel.\nB \u2014 Nothing will happen.\nC \u2014 It is not possible to predict what will happen from the information given.\nD \u2014 It will attract.", "answer": "D \u2014 It will attract. Unlike charges (positive and negative) attract each other. The positively charged suspended rod will be attracted towards the negatively charged rod.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 2", "question": "Identify which statement describes how an object becomes positively charged.\nA \u2014 It gains positive charge.\nB \u2014 It loses positive charge.\nC \u2014 It gains negative charge.\nD \u2014 It loses negative charge.", "answer": "D \u2014 It loses negative charge. When an object becomes positively charged, it does so by losing electrons (negative charges). Positive charges (protons) do not move \u2014 only electrons are transferred during charging by friction.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 3", "question": "Identify two magnetic materials.", "answer": "Any two from: iron and nickel (also cobalt). These are the three elements that are magnetic \u2014 they can be attracted by a magnet and can be magnetised themselves.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 4", "question": "(a) Identify the particles which carry currents in a metallic conductor.\n(b) State the charge on these particles.", "answer": "(a) Electrons (free/delocalised electrons) carry currents in a metallic conductor. (b) Electrons have a negative charge.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 5", "question": "To charge a camera flash, a current of 400 mA flows from a 6.0 V battery for 1.7 s. Calculate the energy transferred in joules.", "answer": "Using E = I \u00d7 V \u00d7 t:\n- I = 400 mA = 0.4 A\n- V = 6.0 V\n- t = 1.7 s\n- E = 0.4 \u00d7 6.0 \u00d7 1.7 = 4.08 J \u2248 4.1 J", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 6", "question": "Wire A has a resistance of 20 \u03a9. Wire B is twice as long as wire A and its cross-sectional area is twice that of A. Calculate the resistance of wire B.", "answer": "Resistance is proportional to length and inversely proportional to cross-sectional area: R \u221d L/A.\n- Wire B is twice as long: doubles the resistance \u2192 2 \u00d7 20 = 40 \u03a9\n- Wire B has twice the cross-sectional area: halves the resistance \u2192 40 \u00f7 2 = 20 \u03a9\n\nThe resistance of wire B is 20 \u03a9 (same as wire A, because the effects of doubling length and doubling area cancel each other out).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 7", "question": "(a) Sketch the field lines you would expect to see around a bar magnet with N on the left and S on the right.\n(b) Explain how you could use a plotting compass to investigate the magnetic field around a bar magnet.\n(c) Identify the difference between a magnetically soft and a magnetically hard material.", "answer": "(a) Field lines emerge from the N pole on the left, curve around through the surrounding space, and enter the S pole on the right. The lines are closest together at the poles (where the field is strongest) and spread apart further from the magnet. (b) Place a small plotting compass near the magnet. The compass needle will align with the magnetic field at that point. Mark the position of the compass and the direction the needle points. Move the compass to a new position and repeat. Join the dots to trace out the field lines. (c) A magnetically soft material (e.g., soft iron) is easy to magnetise but loses its magnetism easily when the magnetising force is removed. A magnetically hard material (e.g., steel) is difficult to magnetise but retains its magnetism well once magnetised.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 8", "question": "A student combs his hair with a plastic comb. The comb becomes negatively charged.\n(a) Explain how this happens.\n(b) Give the name of the particles which are transferred.\n(c) The student notices his hair is now standing on end. Explain why this happens to his hair.", "answer": "(a) When the plastic comb is dragged through the hair, friction between the comb and hair causes electrons to be transferred from the hair to the comb. The comb gains electrons and becomes negatively charged. (b) Electrons are the particles transferred. (c) The hair has lost electrons and become positively charged. Since all the hairs have the same (positive) charge, and like charges repel, the individual hairs push away from each other and stand on end.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 9", "question": "A student wanted to measure the resistance of a filament lamp. She used an ammeter, a cell, a lamp and a voltmeter.\n(a) Sketch the circuit she built.\n(b) The ammeter reading is 1.5 A and the voltmeter reading is 6 V. Calculate the resistance of the lamp.\n(c) The student replaces the cell with a 12 V battery. State what will happen to the ammeter reading.", "answer": "(a) The circuit shows a cell in series with an ammeter and a filament lamp, with a voltmeter connected in parallel across the lamp. (b) Using R = V/I: R = 6 V \u00f7 1.5 A = 4 \u03a9. (c) With a 12 V battery (double the voltage), the ammeter reading will increase because a greater p.d. drives more current through the lamp. However, for a filament lamp, the resistance increases as it gets hotter, so the current will not exactly double.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question 10", "question": "An electric iron has a power rating of 1200 W. It is used for 30 minutes.\n(a) Calculate the energy used in Joules.\n(b) Calculate the energy used in kilowatt-hours.\n(c) The iron is plugged in to a 230 V mains supply. Calculate the current which flows through the iron.", "answer": "(a) Using E = P \u00d7 t:\nE = 1200 W \u00d7 (30 \u00d7 60 s) = 1200 \u00d7 1800 = 2 160 000 J (2.16 MJ)\n\n(b) Using Energy (kWh) = Power (kW) \u00d7 Time (h):\nE = 1.2 kW \u00d7 0.5 h = 0.6 kWh\n\n(c) Using P = I \u00d7 V, rearranged to I = P/V:\nI = 1200 W \u00f7 230 V = 5.22 A \u2248 5.2 A\n\n---\n\n## Exam Focus Priorities\n\n1. Know all key equations and be able to rearrange them: I = Q/t, R = V/I, P = IV, E = IVt, kWh = P(kW) \u00d7 t(h)\n2. Understand conventional current vs electron flow \u2014 conventional current goes positive to negative; electrons flow negative to positive\n3. Connect ammeters in series and voltmeters in parallel \u2014 a common exam question\n4. Distinguish charging by friction \u2014 only electrons move; gaining electrons = negative; losing electrons = positive\n5. Magnetic field lines \u2014 come out of North, go into South; closer lines = st", "marks": 2, "hasImage": false, "imagePath": null}], "totalMarks": 88};
+let timerInterval = null;
+let secondsLeft = 0;
+let startTime = null;
+
+document.getElementById('totalQ').textContent = EXAM.questions.length;
+document.getElementById('totalM').textContent = EXAM.totalMarks;
+document.getElementById('timeLimit').textContent = EXAM.timeMinutes;
+
+function startExam() {
+  document.getElementById('btnStart').classList.add('hidden');
+  document.getElementById('questionsArea').classList.remove('hidden');
+  document.getElementById('submitArea').classList.remove('hidden');
+  secondsLeft = EXAM.timeMinutes * 60;
+  startTime = Date.now();
+  renderQuestions();
+  timerInterval = setInterval(tick, 1000);
+  tick();
+}
+
+function tick() {
+  secondsLeft--;
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  const el = document.getElementById('timer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer' + (secondsLeft < 300 ? (secondsLeft < 60 ? ' danger' : ' warning') : '');
+  if (secondsLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+}
+
+function renderQuestions() {
+  const area = document.getElementById('questionsArea');
+  area.innerHTML = '';
+  EXAM.questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${i+1} — ${q.id}</span>
+        <span class="q-marks">[${q.marks} marks]</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+      <textarea id="ans_${i}" placeholder="Write your answer here..."></textarea>
+      <div class="answer-reveal" id="reveal_${i}"><b>Model Answer:</b><br>${q.answer}</div>
+    `;
+    area.appendChild(div);
+  });
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+
+  document.getElementById('submitArea').classList.add('hidden');
+  document.querySelectorAll('.answer-reveal').forEach(el => el.classList.add('show'));
+  document.querySelectorAll('textarea').forEach(el => el.disabled = true);
+  document.getElementById('timer').textContent = 'DONE';
+  document.getElementById('timer').className = 'timer';
+
+  const results = document.getElementById('resultsArea');
+  results.classList.remove('hidden');
+  results.innerHTML = `
+    <div class="results">
+      <h2>Exam Complete</h2>
+      <div class="time-taken">Time taken: ${m}m ${s}s</div>
+      <p style="margin-top:12px;color:#555;">Model answers shown below each question. Review your responses.</p>
+    </div>
+  `;
+
+  try {
+    const sessions = JSON.parse(localStorage.getItem('sf_exam_sessions') || '[]');
+    sessions.push({ date: new Date().toISOString(), questions: EXAM.questions.length, totalMarks: EXAM.totalMarks, timeSec: elapsed });
+    localStorage.setItem('sf_exam_sessions', JSON.stringify(sessions));
+  } catch(e) {}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P5 Electricity and Magnetism — Cambridge IGCSE Physics Study Guide — Interactive Quiz</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, 'Helvetica Neue', sans-serif;
+    background: #f5f7fa;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+  .header {
+    background: #1a3c5e;
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 { font-size: 24px; margin-bottom: 4px; }
+  .header p { opacity: 0.8; font-size: 14px; }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .progress-bar {
+    background: #e0e0e0;
+    border-radius: 8px;
+    height: 8px;
+    margin: 20px 0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: #2a5f8f;
+    height: 100%;
+    transition: width 0.3s ease;
+    border-radius: 8px;
+  }
+  .score-display {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 16px;
+  }
+  .question-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: none;
+  }
+  .question-card.active { display: block; }
+  .question-card .q-number {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .question-card .q-type {
+    display: inline-block;
+    background: #e8f0fe;
+    color: #1a3c5e;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .question-card .q-text {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .option:hover { border-color: #2a5f8f; background: #f0f4ff; }
+  .option.selected { border-color: #2a5f8f; background: #e8f0fe; }
+  .option.correct { border-color: #2d8a4e; background: #e8f5e9; }
+  .option.wrong { border-color: #c62828; background: #ffebee; }
+  .option:disabled { cursor: default; opacity: 0.85; }
+  .tf-btns { display: flex; gap: 12px; }
+  .tf-btns button {
+    flex: 1;
+    padding: 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: white;
+    transition: all 0.2s;
+  }
+  .tf-btns button:hover { border-color: #2a5f8f; }
+  .tf-btns button.correct { border-color: #2d8a4e; background: #e8f5e9; }
+  .tf-btns button.wrong { border-color: #c62828; background: #ffebee; }
+  .freeform-area {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+  .explanation {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-left: 3px solid #2a5f8f;
+    border-radius: 4px;
+    font-size: 14px;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .nav-btns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+  .nav-btns button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-next { background: #2a5f8f; color: white; }
+  .btn-next:hover { background: #1a3c5e; }
+  .btn-reveal { background: #e0e0e0; color: #333; }
+  .btn-reveal:hover { background: #d0d0d0; }
+  .results-card {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: none;
+  }
+  .results-card h2 { font-size: 28px; margin-bottom: 8px; }
+  .results-card .score-big {
+    font-size: 64px;
+    font-weight: 700;
+    color: #2a5f8f;
+    margin: 16px 0;
+  }
+  .results-card .grade { font-size: 18px; margin-bottom: 24px; }
+  .btn-restart {
+    padding: 12px 32px;
+    background: #2a5f8f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>P5 Electricity and Magnetism — Cambridge IGCSE Physics Study Guide</h1>
+  <p>Interactive Study Quiz</p>
+</div>
+<div class="container">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="score-display" id="scoreDisplay">Question 1 of —</div>
+  <div id="questionsContainer"></div>
+  <div class="results-card" id="resultsCard">
+    <h2>Quiz Complete!</h2>
+    <div class="score-big" id="finalScore">0%</div>
+    <div class="grade" id="gradeText"></div>
+    <button class="btn-restart" onclick="restart()">Try Again</button>
+  </div>
+</div>
+<script>
+const DATA = {"title": "P5 Electricity and Magnetism \u2014 Cambridge IGCSE Physics Study Guide", "mcq": [{"id": "term_0", "type": "mcq", "question": "What is the definition of <b>Electric current</b>?", "options": ["The voltage across a cell or battery; the energy per unit charge supplied by a source", "A flow of electric charge (electrons) in a circuit, measured in amperes (A)", "A unit of energy equal to 1 kilowatt of power used for 1 hour (= 3 600 000 J)", "Current that periodically reverses direction, produced by generators"], "correct": 1, "explanation": "A flow of electric charge (electrons) in a circuit, measured in amperes (A)"}, {"id": "term_1", "type": "mcq", "question": "What is the definition of <b>Conventional current</b>?", "options": ["A material that does not allow electric charge to flow through it (e.g., plastic, glass)", "The direction of current flow defined as positive to negative (opposite to electron flow)", "The SI unit of power; 1 watt = 1 joule per second", "The SI unit of electric charge; 1 coulomb = 1 ampere flowing for 1 second"], "correct": 1, "explanation": "The direction of current flow defined as positive to negative (opposite to electron flow)"}, {"id": "term_2", "type": "mcq", "question": "What is the definition of <b>Electron flow</b>?", "options": ["A coil of wire that produces a magnetic field when current flows through it", "The actual movement of electrons in a circuit, from negative terminal to positive terminal", "Two or more cells connected together", "A stationary electric charge built up on an object, usually by friction"], "correct": 1, "explanation": "The actual movement of electrons in a circuit, from negative terminal to positive terminal"}, {"id": "term_3", "type": "mcq", "question": "What is the definition of <b>Direct current (d.c.)</b>?", "options": ["Current that periodically reverses direction, produced by generators", "A force between surfaces that can transfer electrons from one material to another, causing charging", "The direction of current flow defined as positive to negative (opposite to electron flow)", "Current that flows in the same direction all the time, produced by cells and batteries"], "correct": 3, "explanation": "Current that flows in the same direction all the time, produced by cells and batteries"}, {"id": "term_4", "type": "mcq", "question": "What is the definition of <b>Alternating current (a.c.)</b>?", "options": ["Material that is difficult to magnetise but retains magnetism well (e.g., steel)", "A property of matter measured in coulombs (C); the quantity of electricity flowing in a circuit", "The voltage across a component; the energy transferred per unit charge between two points", "Current that periodically reverses direction, produced by generators"], "correct": 3, "explanation": "Current that periodically reverses direction, produced by generators"}, {"id": "term_5", "type": "mcq", "question": "What is the definition of <b>Ammeter</b>?", "options": ["An instrument used to measure electric current, connected in series in a circuit", "The voltage across a component; the energy transferred per unit charge between two points", "Material that is easy to magnetise but loses magnetism easily (e.g., soft iron)", "Current that periodically reverses direction, produced by generators"], "correct": 0, "explanation": "An instrument used to measure electric current, connected in series in a circuit"}, {"id": "term_6", "type": "mcq", "question": "What is the definition of <b>Ampere (A)</b>?", "options": ["A property of matter measured in coulombs (C); the quantity of electricity flowing in a circuit", "The SI unit of electric current", "Current that periodically reverses direction, produced by generators", "The end of a magnet that points towards the Earth&#x27;s geographical North Pole"], "correct": 1, "explanation": "The SI unit of electric current"}, {"id": "term_7", "type": "mcq", "question": "What is the definition of <b>Charge</b>?", "options": ["The SI unit of electric current", "The end of a magnet that points towards the Earth&#x27;s geographical North Pole", "A magnet created when a current is passed through wire, usually shaped into a coil (solenoid)", "A property of matter measured in coulombs (C); the quantity of electricity flowing in a circuit"], "correct": 3, "explanation": "A property of matter measured in coulombs (C); the quantity of electricity flowing in a circuit"}, {"id": "term_8", "type": "mcq", "question": "What is the definition of <b>Coulomb (C)</b>?", "options": ["The charge on an object that has gained electrons", "The SI unit of electric charge; 1 coulomb = 1 ampere flowing for 1 second", "A single source of electrical energy that stores chemical energy (1.5 V typical)", "The rate at which electrical energy is transferred, measured in watts (W)"], "correct": 1, "explanation": "The SI unit of electric charge; 1 coulomb = 1 ampere flowing for 1 second"}, {"id": "term_9", "type": "mcq", "question": "What is the definition of <b>Voltage</b>?", "options": ["The charge on an object that has lost electrons", "The electrical pressure that pushes current around a circuit, measured in volts (V)", "The voltage across a component; the energy transferred per unit charge between two points", "A coil of wire that produces a magnetic field when current flows through it"], "correct": 1, "explanation": "The electrical pressure that pushes current around a circuit, measured in volts (V)"}, {"id": "term_10", "type": "mcq", "question": "What is the definition of <b>Voltmeter</b>?", "options": ["An instrument used to measure potential difference (voltage), connected in parallel", "The end of a magnet that points towards the Earth&#x27;s geographical South Pole", "A device that converts kinetic energy into electrical energy", "The SI unit of electric current"], "correct": 0, "explanation": "An instrument used to measure potential difference (voltage), connected in parallel"}, {"id": "term_11", "type": "mcq", "question": "What is the definition of <b>Electromotive force (e.m.f.)</b>?", "options": ["The SI unit of electric current", "The voltage across a cell or battery; the energy per unit charge supplied by a source", "Current that periodically reverses direction, produced by generators", "A magnet created when a current is passed through wire, usually shaped into a coil (solenoid)"], "correct": 1, "explanation": "The voltage across a cell or battery; the energy per unit charge supplied by a source"}, {"id": "term_12", "type": "mcq", "question": "What is the definition of <b>Potential difference (p.d.)</b>?", "options": ["The voltage across a component; the energy transferred per unit charge between two points", "Temporary magnetism produced in a magnetic material by a nearby permanent magnet", "The rate at which electrical energy is transferred, measured in watts (W)", "A measure of how hard it is for current to flow through a component, measured in ohms (\u03a9)"], "correct": 0, "explanation": "The voltage across a component; the energy transferred per unit charge between two points"}, {"id": "term_13", "type": "mcq", "question": "What is the definition of <b>Resistance</b>?", "options": ["Material that is difficult to magnetise but retains magnetism well (e.g., steel)", "A measure of how hard it is for current to flow through a component, measured in ohms (\u03a9)", "The charge on an object that has lost electrons", "Current that flows in the same direction all the time, produced by cells and batteries"], "correct": 1, "explanation": "A measure of how hard it is for current to flow through a component, measured in ohms (\u03a9)"}, {"id": "term_14", "type": "mcq", "question": "What is the definition of <b>Ohm (\u03a9)</b>?", "options": ["The rate at which electrical energy is transferred, measured in watts (W)", "The SI unit of resistance; 1 ohm = 1 volt per ampere", "The SI unit of electric charge; 1 coulomb = 1 ampere flowing for 1 second", "The SI unit of electric current"], "correct": 1, "explanation": "The SI unit of resistance; 1 ohm = 1 volt per ampere"}, {"id": "term_15", "type": "mcq", "question": "What is the definition of <b>Electrical power</b>?", "options": ["A magnet made of hard magnetic material that retains its magnetism", "A magnet made of soft magnetic material that loses its magnetism easily", "The rate at which electrical energy is transferred, measured in watts (W)", "Current that periodically reverses direction, produced by generators"], "correct": 2, "explanation": "The rate at which electrical energy is transferred, measured in watts (W)"}, {"id": "term_16", "type": "mcq", "question": "What is the definition of <b>Watt (W)</b>?", "options": ["A magnet made of hard magnetic material that retains its magnetism", "The charge on an object that has lost electrons", "An instrument used to measure potential difference (voltage), connected in parallel", "The SI unit of power; 1 watt = 1 joule per second"], "correct": 3, "explanation": "The SI unit of power; 1 watt = 1 joule per second"}, {"id": "term_17", "type": "mcq", "question": "What is the definition of <b>Kilowatt-hour (kWh)</b>?", "options": ["The direction of current flow defined as positive to negative (opposite to electron flow)", "The charge on an object that has gained electrons", "A unit of energy equal to 1 kilowatt of power used for 1 hour (= 3 600 000 J)", "Current that flows in the same direction all the time, produced by cells and batteries"], "correct": 2, "explanation": "A unit of energy equal to 1 kilowatt of power used for 1 hour (= 3 600 000 J)"}, {"id": "term_18", "type": "mcq", "question": "What is the definition of <b>Conductor</b>?", "options": ["The electrical pressure that pushes current around a circuit, measured in volts (V)", "The SI unit of resistance; 1 ohm = 1 volt per ampere", "Temporary magnetism produced in a magnetic material by a nearby permanent magnet", "A material that allows electric charge to flow through it easily (e.g., metals)"], "correct": 3, "explanation": "A material that allows electric charge to flow through it easily (e.g., metals)"}, {"id": "term_19", "type": "mcq", "question": "What is the definition of <b>Insulator</b>?", "options": ["A magnet made of soft magnetic material that loses its magnetism easily", "A material that does not allow electric charge to flow through it (e.g., plastic, glass)", "Two or more cells connected together", "Current that periodically reverses direction, produced by generators"], "correct": 1, "explanation": "A material that does not allow electric charge to flow through it (e.g., plastic, glass)"}, {"id": "term_20", "type": "mcq", "question": "What is the definition of <b>Permanent magnet</b>?", "options": ["The region around a charged object in which another charge will experience a force", "A magnet made of hard magnetic material that retains its magnetism", "Temporary magnetism produced in a magnetic material by a nearby permanent magnet", "The voltage across a component; the energy transferred per unit charge between two points"], "correct": 1, "explanation": "A magnet made of hard magnetic material that retains its magnetism"}, {"id": "term_21", "type": "mcq", "question": "What is the definition of <b>Temporary magnet</b>?", "options": ["The voltage across a cell or battery; the energy per unit charge supplied by a source", "The direction of current flow defined as positive to negative (opposite to electron flow)", "A unit of energy equal to 1 kilowatt of power used for 1 hour (= 3 600 000 J)", "A magnet made of soft magnetic material that loses its magnetism easily"], "correct": 3, "explanation": "A magnet made of soft magnetic material that loses its magnetism easily"}, {"id": "term_22", "type": "mcq", "question": "What is the definition of <b>North pole</b>?", "options": ["Two or more cells connected together", "Material that is easy to magnetise but loses magnetism easily (e.g., soft iron)", "A magnet created when a current is passed through wire, usually shaped into a coil (solenoid)", "The end of a magnet that points towards the Earth&#x27;s geographical North Pole"], "correct": 3, "explanation": "The end of a magnet that points towards the Earth&#x27;s geographical North Pole"}, {"id": "term_23", "type": "mcq", "question": "What is the definition of <b>South pole</b>?", "options": ["A device that converts kinetic energy into electrical energy", "A force between surfaces that can transfer electrons from one material to another, causing charging", "The electrical pressure that pushes current around a circuit, measured in volts (V)", "The end of a magnet that points towards the Earth&#x27;s geographical South Pole"], "correct": 3, "explanation": "The end of a magnet that points towards the Earth&#x27;s geographical South Pole"}, {"id": "term_24", "type": "mcq", "question": "What is the definition of <b>Magnetic material</b>?", "options": ["A material that is attracted by a magnet and can be magnetised (iron, cobalt, nickel)", "A material that allows electric charge to flow through it easily (e.g., metals)", "The charge on an object that has gained electrons", "A device that converts kinetic energy into electrical energy"], "correct": 0, "explanation": "A material that is attracted by a magnet and can be magnetised (iron, cobalt, nickel)"}, {"id": "term_25", "type": "mcq", "question": "What is the definition of <b>Hard magnetic material</b>?", "options": ["The SI unit of electric charge; 1 coulomb = 1 ampere flowing for 1 second", "Material that is difficult to magnetise but retains magnetism well (e.g., steel)", "The electrical pressure that pushes current around a circuit, measured in volts (V)", "A material that is attracted by a magnet and can be magnetised (iron, cobalt, nickel)"], "correct": 1, "explanation": "Material that is difficult to magnetise but retains magnetism well (e.g., steel)"}, {"id": "term_26", "type": "mcq", "question": "What is the definition of <b>Soft magnetic material</b>?", "options": ["Material that is easy to magnetise but loses magnetism easily (e.g., soft iron)", "A force between surfaces that can transfer electrons from one material to another, causing charging", "A magnet created when a current is passed through wire, usually shaped into a coil (solenoid)", "A material that allows electric charge to flow through it easily (e.g., metals)"], "correct": 0, "explanation": "Material that is easy to magnetise but loses magnetism easily (e.g., soft iron)"}, {"id": "term_27", "type": "mcq", "question": "What is the definition of <b>Induced magnetism</b>?", "options": ["The direction of current flow defined as positive to negative (opposite to electron flow)", "Temporary magnetism produced in a magnetic material by a nearby permanent magnet", "Material that is difficult to magnetise but retains magnetism well (e.g., steel)", "An instrument used to measure potential difference (voltage), connected in parallel"], "correct": 1, "explanation": "Temporary magnetism produced in a magnetic material by a nearby permanent magnet"}, {"id": "term_28", "type": "mcq", "question": "What is the definition of <b>Magnetic field</b>?", "options": ["A region of space around a magnet or electric current in which a magnet will feel a force", "The SI unit of power; 1 watt = 1 joule per second", "The charge on an object that has lost electrons", "Temporary magnetism produced in a magnetic material by a nearby permanent magnet"], "correct": 0, "explanation": "A region of space around a magnet or electric current in which a magnet will feel a force"}, {"id": "term_29", "type": "mcq", "question": "What is the definition of <b>Magnetic field lines</b>?", "options": ["Lines showing the direction and strength of a magnetic field (N to S outside the magnet)", "The SI unit of electric current", "The SI unit of power; 1 watt = 1 joule per second", "The rate at which electrical energy is transferred, measured in watts (W)"], "correct": 0, "explanation": "Lines showing the direction and strength of a magnetic field (N to S outside the magnet)"}, {"id": "term_30", "type": "mcq", "question": "What is the definition of <b>Electromagnet</b>?", "options": ["A magnet created when a current is passed through wire, usually shaped into a coil (solenoid)", "A unit of energy equal to 1 kilowatt of power used for 1 hour (= 3 600 000 J)", "A force between surfaces that can transfer electrons from one material to another, causing charging", "Two or more cells connected together"], "correct": 0, "explanation": "A magnet created when a current is passed through wire, usually shaped into a coil (solenoid)"}, {"id": "term_31", "type": "mcq", "question": "What is the definition of <b>Solenoid</b>?", "options": ["The SI unit of power; 1 watt = 1 joule per second", "A material that allows electric charge to flow through it easily (e.g., metals)", "An instrument used to measure potential difference (voltage), connected in parallel", "A coil of wire that produces a magnetic field when current flows through it"], "correct": 3, "explanation": "A coil of wire that produces a magnetic field when current flows through it"}, {"id": "term_32", "type": "mcq", "question": "What is the definition of <b>Static electricity</b>?", "options": ["Electric charge that accumulates on the surface of an insulating material", "An instrument used to measure electric current, connected in series in a circuit", "Temporary magnetism produced in a magnetic material by a nearby permanent magnet", "The actual movement of electrons in a circuit, from negative terminal to positive terminal"], "correct": 0, "explanation": "Electric charge that accumulates on the surface of an insulating material"}, {"id": "term_33", "type": "mcq", "question": "What is the definition of <b>Electrostatic charge</b>?", "options": ["The region around a charged object in which another charge will experience a force", "A measure of how hard it is for current to flow through a component, measured in ohms (\u03a9)", "The SI unit of electric current", "A stationary electric charge built up on an object, usually by friction"], "correct": 3, "explanation": "A stationary electric charge built up on an object, usually by friction"}, {"id": "term_34", "type": "mcq", "question": "What is the definition of <b>Electric field</b>?", "options": ["The charge on an object that has lost electrons", "Lines showing the direction and strength of a magnetic field (N to S outside the magnet)", "A force between surfaces that can transfer electrons from one material to another, causing charging", "The region around a charged object in which another charge will experience a force"], "correct": 3, "explanation": "The region around a charged object in which another charge will experience a force"}, {"id": "term_35", "type": "mcq", "question": "What is the definition of <b>Friction</b>?", "options": ["A single source of electrical energy that stores chemical energy (1.5 V typical)", "A measure of how hard it is for current to flow through a component, measured in ohms (\u03a9)", "A force between surfaces that can transfer electrons from one material to another, causing charging", "The actual movement of electrons in a circuit, from negative terminal to positive terminal"], "correct": 2, "explanation": "A force between surfaces that can transfer electrons from one material to another, causing charging"}, {"id": "term_36", "type": "mcq", "question": "What is the definition of <b>Positive charge</b>?", "options": ["Lines showing the direction and strength of a magnetic field (N to S outside the magnet)", "Current that periodically reverses direction, produced by generators", "A material that is attracted by a magnet and can be magnetised (iron, cobalt, nickel)", "The charge on an object that has lost electrons"], "correct": 3, "explanation": "The charge on an object that has lost electrons"}, {"id": "term_37", "type": "mcq", "question": "What is the definition of <b>Negative charge</b>?", "options": ["The charge on an object that has gained electrons", "Material that is easy to magnetise but loses magnetism easily (e.g., soft iron)", "A coil of wire that produces a magnetic field when current flows through it", "The direction of current flow defined as positive to negative (opposite to electron flow)"], "correct": 0, "explanation": "The charge on an object that has gained electrons"}, {"id": "term_38", "type": "mcq", "question": "What is the definition of <b>Cell</b>?", "options": ["A material that is attracted by a magnet and can be magnetised (iron, cobalt, nickel)", "A single source of electrical energy that stores chemical energy (1.5 V typical)", "Lines showing the direction and strength of a magnetic field (N to S outside the magnet)", "A force between surfaces that can transfer electrons from one material to another, causing charging"], "correct": 1, "explanation": "A single source of electrical energy that stores chemical energy (1.5 V typical)"}, {"id": "term_39", "type": "mcq", "question": "What is the definition of <b>Battery</b>?", "options": ["Current that flows in the same direction all the time, produced by cells and batteries", "The electrical pressure that pushes current around a circuit, measured in volts (V)", "Current that periodically reverses direction, produced by generators", "Two or more cells connected together"], "correct": 3, "explanation": "Two or more cells connected together"}, {"id": "term_40", "type": "mcq", "question": "What is the definition of <b>Generator</b>?", "options": ["A device that converts kinetic energy into electrical energy", "A force between surfaces that can transfer electrons from one material to another, causing charging", "A property of matter measured in coulombs (C); the quantity of electricity flowing in a circuit", "The voltage across a cell or battery; the energy per unit charge supplied by a source"], "correct": 0, "explanation": "A device that converts kinetic energy into electrical energy"}], "freeform": [{"id": "qa_0", "type": "freeform", "question": "Copy and complete these sentences. There are two types of charge called ______ and ______. Two objects with the same charge will ______ and two objects with opposite charges will ______.", "answer": "There are two types of charge called positive and negative. Two objects with the same charge will repel and two objects with opposite charges will attract.", "marks": null}, {"id": "qa_1", "type": "freeform", "question": "(a) What instrument is used to measure electric current?\n(b) How should it be connected in a circuit?\n(c) Draw its circuit symbol.", "answer": "(a) An ammeter is used to measure electric current. (b) It should be connected in series \u2014 in the same loop as the component whose current you want to measure. (c) The circuit symbol for an ammeter is a circle with the letter A inside: (A).", "marks": null}, {"id": "qa_2", "type": "freeform", "question": "A circuit is set up in which a cell makes an electric current flow through a lamp. Two ammeters are included, one to measure the current flowing into the lamp, the other to measure the current flowing out of the lamp.\n(a) Draw a circuit diagram to represent this circuit.\n(b) What can you say about the readings on the two ammeters?", "answer": "(a) The circuit diagram shows a cell connected in series with two ammeters (one before the lamp, one after) and a lamp. (b) The readings on the two ammeters will be identical. Current is not used up as it passes through a component \u2014 the same current flows into and out of the lamp.", "marks": null}, {"id": "qa_3", "type": "freeform", "question": "(a) What is the unit of electric current?\n(b) How many milliamps are there in 1 amp?\n(c) How many microamps are there in 1 amp?", "answer": "(a) The unit of electric current is the ampere (A). (b) There are 1000 milliamps (mA) in 1 amp. (c) There are 1 000 000 microamps (\u03bcA) in 1 amp.", "marks": null}, {"id": "qa_4", "type": "freeform", "question": "Which of the following equations shows the correct relationship between electrical units?\n- 1A = 1 C/s\n- 1C = 1 A/s\n- 1C = 1 A \u00d7 s (also written as A\u00b7s)", "answer": "The correct relationships are: 1A = 1 C/s (one ampere equals one coulomb per second) and equivalently 1C = 1 A \u00d7 s (one coulomb equals one ampere multiplied by one second). The equation 1C = 1A/s is incorrect.", "marks": null}, {"id": "qa_5", "type": "freeform", "question": "Calculate the missing values a\u2013d in Table P5.02. Show all your working.\n\n| Charge | Current | Time |\n|--------|---------|------|\n| 220 C | 2 A | a |\n| 57.6 C | b | 3 hours |\n| c | 0.5 A | 9 minutes |\n| 5.4 C | 70 mA | d |", "answer": "Using Q = I \u00d7 t:\n- (a) t = Q/I = 220 C \u00f7 2 A = 110 s\n- (b) I = Q/t = 57.6 C \u00f7 (3 \u00d7 3600 s) = 57.6 \u00f7 10800 = 0.00533 A \u2248 5.33 mA\n- (c) Q = I \u00d7 t = 0.5 A \u00d7 (9 \u00d7 60 s) = 0.5 \u00d7 540 = 270 C\n- (d) t = Q/I = 5.4 C \u00f7 0.070 A = 77.1 s (approximately 1 minute 17 seconds)", "marks": null}, {"id": "qa_6", "type": "freeform", "question": "(a) Name the device used to measure voltage.\n(b) Copy the circuit diagram from Figure P5.09 and add a voltmeter to measure the voltage across the lamp.", "answer": "(a) A voltmeter is used to measure voltage (potential difference). (b) The voltmeter should be connected in parallel across the lamp \u2014 with one terminal connected to each side of the lamp.", "marks": null}, {"id": "qa_7", "type": "freeform", "question": "(a) What do the letters p.d. stand for?\n(b) What name is given to the p.d. across a cell or battery?\n(c) What unit is p.d. measured in?", "answer": "(a) p.d. stands for potential difference. (b) The p.d. across a cell or battery is called the electromotive force (e.m.f.). (c) Potential difference is measured in volts (V).", "marks": null}, {"id": "qa_8", "type": "freeform", "question": "A resistor has a p.d. of 12 V across it and a current of 2 A flowing through it. Calculate the resistance.", "answer": "Using R = V/I:\nR = 12 V \u00f7 2 A = 6 \u03a9", "marks": null}, {"id": "qa_9", "type": "freeform", "question": "A lamp has a resistance of 15 \u03a9 and a current of 0.4 A flows through it. Calculate the p.d. across the lamp.", "answer": "Using V = I \u00d7 R:\nV = 0.4 A \u00d7 15 \u03a9 = 6 V", "marks": null}, {"id": "qa_10", "type": "freeform", "question": "A heater has a resistance of 60 \u03a9 and a p.d. of 240 V across it. Calculate the current flowing through it.", "answer": "Using I = V/R:\nI = 240 V \u00f7 60 \u03a9 = 4 A", "marks": null}, {"id": "qa_11", "type": "freeform", "question": "A 6 V battery drives a current of 3 A through a lamp. Calculate the resistance of the lamp.", "answer": "Using R = V/I:\nR = 6 V \u00f7 3 A = 2 \u03a9", "marks": null}, {"id": "qa_12", "type": "freeform", "question": "A current of 0.25 A flows through a 100 \u03a9 resistor. Calculate the p.d. across it.", "answer": "Using V = I \u00d7 R:\nV = 0.25 A \u00d7 100 \u03a9 = 25 V", "marks": null}, {"id": "qa_13", "type": "freeform", "question": "A filament lamp has a p.d. of 12 V across it when a current of 4 A flows through it. Calculate its resistance.", "answer": "Using R = V/I:\nR = 12 V \u00f7 4 A = 3 \u03a9", "marks": null}, {"id": "qa_14", "type": "freeform", "question": "A wire has a resistance of 8 \u03a9. When a p.d. of 4 V is applied across it, what current flows?", "answer": "Using I = V/R:\nI = 4 V \u00f7 8 \u03a9 = 0.5 A", "marks": null}, {"id": "qa_15", "type": "freeform", "question": "Write down an equation linking watts, volts and amps.", "answer": "Power (W) = Current (A) \u00d7 Voltage (V), or P = I \u00d7 V", "marks": null}, {"id": "qa_16", "type": "freeform", "question": "Calculate the missing values a\u2013d in Table P5.05. Show all your working.\n\n| Voltage / V | Current / A | Power / P |\n|-------------|-------------|-----------|\n| 240 | 2 | a |\n| 12 | b | 60 |\n| c | 0.5 | 15 |\n| 120 | 80 | d |", "answer": "Using P = I \u00d7 V:\n- (a) P = I \u00d7 V = 2 \u00d7 240 = 480 W\n- (b) I = P/V = 60/12 = 5 A\n- (c) V = P/I = 15/0.5 = 30 V\n- (d) P = I \u00d7 V = 80 \u00d7 120 = 9600 W (9.6 kW)", "marks": null}, {"id": "qa_17", "type": "freeform", "question": "A 12 V power supply pushes a current of 6.0 A through a resistor. At what rate is energy transferred to the resistor?", "answer": "Rate of energy transfer = Power = I \u00d7 V = 6.0 A \u00d7 12 V = 72 W", "marks": null}, {"id": "qa_18", "type": "freeform", "question": "A tropical fish tank is fitted with an electric heater, which has a power rating of 50 W. The heater is connected to a 240 V supply. What current flows through the heater when it is switched on?", "answer": "Using P = I \u00d7 V, rearranged to I = P/V:\nI = 50 W \u00f7 240 V = 0.208 A \u2248 0.21 A", "marks": null}, {"id": "qa_19", "type": "freeform", "question": "How much energy is transformed by an electric lamp in an hour if a current of 20 mA flows through it when it is connected to a 120 V supply?", "answer": "Using E = I \u00d7 V \u00d7 t:\n- I = 20 mA = 0.020 A\n- V = 120 V\n- t = 1 hour = 3600 s\n- E = 0.020 \u00d7 120 \u00d7 3600 = 8640 J (8.64 kJ)", "marks": null}, {"id": "qa_20", "type": "freeform", "question": "Calculate the number of kWh of energy transferred by:\n(a) a 2.5 kW iron used for 2 hours\n(b) a 3 kW electric iron used for 30 minutes\n(c) a 100 W lamp used for 5 hours", "answer": "Using Energy (kWh) = Power (kW) \u00d7 Time (h):\n- (a) E = 2.5 kW \u00d7 2 h = 5 kWh\n- (b) E = 3 kW \u00d7 0.5 h = 1.5 kWh\n- (c) E = 0.1 kW \u00d7 5 h = 0.5 kWh", "marks": null}, {"id": "qa_21", "type": "freeform", "question": "A 3 kW air conditioning unit used 216 kWh of electricity. Calculate how many days it was switched on for.", "answer": "Using E = P \u00d7 t, rearranged to t = E/P:\nt = 216 kWh \u00f7 3 kW = 72 hours = 3 days", "marks": null}, {"id": "qa_22", "type": "freeform", "question": "Eshan recorded the readings on his family&#x27;s electricity meter at the beginning and end of one month. The readings were 990 987 and 991 013. Electricity costs 0.5 dirhams per unit. Calculate the cost of the electrical energy used by Eshan&#x27;s family in this month.", "answer": "- Units used = 991 013 \u2212 990 987 = 26 kWh\n- Cost = 26 \u00d7 0.5 = 13 dirhams", "marks": null}, {"id": "qa_23", "type": "freeform", "question": "Name three magnetic elements.", "answer": "The three magnetic elements are iron, cobalt, and nickel.", "marks": null}, {"id": "qa_24", "type": "freeform", "question": "What is the rule about whether magnetic poles repel or attract?", "answer": "Like poles repel (north-north or south-south), and unlike poles attract (north-south).", "marks": null}, {"id": "qa_25", "type": "freeform", "question": "Why is it better to make a permanent magnet from steel rather than iron?", "answer": "Steel is a hard magnetic material which retains its magnetism well once magnetised and is difficult to demagnetise. Iron is a soft magnetic material that loses its magnetism easily. A permanent magnet needs to keep its magnetism permanently, so steel is the better choice.", "marks": null}, {"id": "qa_26", "type": "freeform", "question": "List three insulators and three conductors.", "answer": "- Three insulators: glass, plastic (polythene), rubber (or amber)\n- Three conductors: copper, iron (or steel), gold (or aluminium)", "marks": null}, {"id": "qa_27", "type": "freeform", "question": "A positively charged rod is suspended so it can move freely. A negatively charged rod is brought close to it. Identify what will happen to the positive rod.\nA \u2014 It will repel.\nB \u2014 Nothing will happen.\nC \u2014 It is not possible to predict what will happen from the information given.\nD \u2014 It will attract.", "answer": "D \u2014 It will attract. Unlike charges (positive and negative) attract each other. The positively charged suspended rod will be attracted towards the negatively charged rod.", "marks": null}, {"id": "qa_28", "type": "freeform", "question": "Identify which statement describes how an object becomes positively charged.\nA \u2014 It gains positive charge.\nB \u2014 It loses positive charge.\nC \u2014 It gains negative charge.\nD \u2014 It loses negative charge.", "answer": "D \u2014 It loses negative charge. When an object becomes positively charged, it does so by losing electrons (negative charges). Positive charges (protons) do not move \u2014 only electrons are transferred during charging by friction.", "marks": null}, {"id": "qa_29", "type": "freeform", "question": "Identify two magnetic materials.", "answer": "Any two from: iron and nickel (also cobalt). These are the three elements that are magnetic \u2014 they can be attracted by a magnet and can be magnetised themselves.", "marks": null}, {"id": "qa_30", "type": "freeform", "question": "(a) Identify the particles which carry currents in a metallic conductor.\n(b) State the charge on these particles.", "answer": "(a) Electrons (free/delocalised electrons) carry currents in a metallic conductor. (b) Electrons have a negative charge.", "marks": null}, {"id": "qa_31", "type": "freeform", "question": "To charge a camera flash, a current of 400 mA flows from a 6.0 V battery for 1.7 s. Calculate the energy transferred in joules.", "answer": "Using E = I \u00d7 V \u00d7 t:\n- I = 400 mA = 0.4 A\n- V = 6.0 V\n- t = 1.7 s\n- E = 0.4 \u00d7 6.0 \u00d7 1.7 = 4.08 J \u2248 4.1 J", "marks": null}], "truefalse": [{"id": "tf_0", "type": "truefalse", "statement": "Positive charge \u2014 the type of charge acquired by the cloth when rubbed with a plastic rod", "correct": true, "explanation": "Positive charge \u2014 the type of charge acquired by the cloth when rubbed with a plastic rod"}, {"id": "tf_1", "type": "truefalse", "statement": "Negative charge \u2014 the type of charge acquired by the plastic rod when rubbed with cloth", "correct": true, "explanation": "Negative charge \u2014 the type of charge acquired by the plastic rod when rubbed with cloth"}, {"id": "tf_2", "type": "truefalse", "statement": "Summary: Like charges repel, unlike (opposite) charges attract.", "correct": true, "explanation": "Summary: Like charges repel, unlike (opposite) charges attract."}, {"id": "tf_3", "type": "truefalse", "statement": "Conductors allow electrical charge to flow through them. Metals are good conductors because they contain free (delocalised) electrons that can move easily.", "correct": true, "explanation": "Conductors allow electrical charge to flow through them. Metals are good conductors because they contain free (delocalised) electrons that can move easily."}, {"id": "tf_4", "type": "truefalse", "statement": "Insulators do not allow charge to flow through them. Examples include plastic, glass, rubber, and amber.", "correct": true, "explanation": "Insulators do not allow charge to flow through them. Examples include plastic, glass, rubber, and amber."}, {"id": "tf_5", "type": "truefalse", "statement": "Direct current (d.c.) flows in the same direction all the time. Cells and batteries produce d.c.", "correct": true, "explanation": "Direct current (d.c.) flows in the same direction all the time. Cells and batteries produce d.c."}, {"id": "tf_6", "type": "truefalse", "statement": "Alternating current (a.c.) periodically reverses direction. Generators produce a.c. In many countries, mains electricity has a frequency of 50 Hz (changes direction 100 times per second).", "correct": true, "explanation": "Alternating current (a.c.) periodically reverses direction. Generators produce a.c. In many countries, mains electricity has a frequency of 50 Hz (changes direction 100 times per second)."}, {"id": "tf_7", "type": "truefalse", "statement": "Conventional current flows from positive to negative", "correct": true, "explanation": "Conventional current flows from positive to negative"}, {"id": "tf_8", "type": "truefalse", "statement": "Electrons flow from negative to negative", "correct": false, "explanation": "Electrons flow from negative to positive"}, {"id": "tf_9", "type": "truefalse", "statement": "Analogue ammeter \u2014 has a needle that moves across a scale", "correct": true, "explanation": "Analogue ammeter \u2014 has a needle that moves across a scale"}, {"id": "tf_10", "type": "truefalse", "statement": "Digital ammeter \u2014 gives a direct read-out in figures", "correct": true, "explanation": "Digital ammeter \u2014 gives a direct read-out in figures"}, {"id": "tf_11", "type": "truefalse", "statement": "Important rules for ammeters:", "correct": true, "explanation": "Important rules for ammeters:"}, {"id": "tf_12", "type": "truefalse", "statement": "Worked Example P5.01: A current of 150 mA flows around a circuit for one minute. How much electric charge flows around the circuit in this time?", "correct": true, "explanation": "Worked Example P5.01: A current of 150 mA flows around a circuit for one minute. How much electric charge flows around the circuit in this time?"}, {"id": "tf_13", "type": "truefalse", "statement": "Important rules for voltmeters:", "correct": true, "explanation": "Important rules for voltmeters:"}, {"id": "tf_14", "type": "truefalse", "statement": "Worked Example P5.02: A resistor has a p.d. of 6 V across it and a current of 0.5 A flowing through it. Calculate the resistance.", "correct": true, "explanation": "Worked Example P5.02: A resistor has a p.d. of 6 V across it and a current of 0.5 A flowing through it. Calculate the resistance."}]};
+let allQ = [];
+let idx = 0;
+let score = 0;
+let answered = 0;
+
+function init() {
+  allQ = [...(DATA.mcq||[]), ...(DATA.truefalse||[]), ...(DATA.freeform||[])];
+  if (!allQ.length) { document.getElementById('scoreDisplay').textContent = 'No questions available.'; return; }
+  idx = 0; score = 0; answered = 0;
+  renderAll();
+  showQuestion(0);
+}
+
+function renderAll() {
+  const c = document.getElementById('questionsContainer');
+  c.innerHTML = '';
+  allQ.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'q_' + i;
+
+    let typeLabel = q.type === 'mcq' ? 'Multiple Choice' : q.type === 'truefalse' ? 'True / False' : 'Written Answer';
+    let inner = `<div class="q-number">Question ${i+1} of ${allQ.length}</div>`;
+    inner += `<span class="q-type">${typeLabel}</span>`;
+
+    if (q.type === 'mcq') {
+      inner += `<div class="q-text">${q.question}</div>`;
+      q.options.forEach((o, oi) => {
+        inner += `<button class="option" data-qi="${i}" data-oi="${oi}" onclick="answerMCQ(${i},${oi})">${o}</button>`;
+      });
+      inner += `<div class="explanation" id="expl_${i}">${q.explanation||''}</div>`;
+    } else if (q.type === 'truefalse') {
+      inner += `<div class="q-text">${q.statement}</div>`;
+      inner += `<div class="tf-btns"><button data-qi="${i}" data-val="true" onclick="answerTF(${i},true)">True</button>`;
+      inner += `<button data-qi="${i}" data-val="false" onclick="answerTF(${i},false)">False</button></div>`;
+      inner += `<div class="explanation" id="expl_${i}">Correct statement: ${q.explanation||''}</div>`;
+    } else {
+      inner += `<div class="q-text">${q.question}</div>`;
+      inner += `<textarea class="freeform-area" id="ans_${i}" placeholder="Type your answer..."></textarea>`;
+      inner += `<div class="explanation" id="expl_${i}"><b>Model answer:</b> ${q.answer||''}</div>`;
+    }
+
+    inner += `<div class="nav-btns">`;
+    if (q.type === 'freeform') inner += `<button class="btn-reveal" onclick="revealFreeform(${i})">Show Answer</button>`;
+    else inner += `<span></span>`;
+    inner += `<button class="btn-next" id="next_${i}" onclick="nextQ()">${i===allQ.length-1?'Finish':'Next →'}</button>`;
+    inner += `</div>`;
+
+    card.innerHTML = inner;
+    c.appendChild(card);
+  });
+}
+
+function showQuestion(n) {
+  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+  const card = document.getElementById('q_' + n);
+  if (card) card.classList.add('active');
+  document.getElementById('progressFill').style.width = ((n+1)/allQ.length*100) + '%';
+  document.getElementById('scoreDisplay').textContent = `Question ${n+1} of ${allQ.length} · Score: ${score}/${answered}`;
+}
+
+function answerMCQ(qi, oi) {
+  const q = allQ[qi];
+  const btns = document.querySelectorAll(`button[data-qi="${qi}"]`);
+  btns.forEach(b => { b.disabled = true; b.classList.remove('selected'); });
+  btns[oi].classList.add('selected');
+  if (oi === q.correct) { btns[oi].classList.add('correct'); score++; }
+  else { btns[oi].classList.add('wrong'); btns[q.correct].classList.add('correct'); }
+  answered++;
+  document.getElementById('expl_' + qi).classList.add('show');
+  document.getElementById('scoreDisplay').textContent = `Question ${qi+1} of ${allQ.length} · Score: ${score}/${answered}`;
+}
+
+function answerTF(qi, val) {
+  const q = allQ[qi];
+  const btns = document.querySelectorAll(`button[data-qi="${qi}"]`);
+  btns.forEach(b => b.disabled = true);
+  const correct = val === q.correct;
+  btns.forEach(b => {
+    if (String(b.dataset.val) === String(q.correct)) b.classList.add('correct');
+    if (b.dataset.val === String(val) && !correct) b.classList.add('wrong');
+  });
+  if (correct) score++;
+  answered++;
+  document.getElementById('expl_' + qi).classList.add('show');
+  document.getElementById('scoreDisplay').textContent = `Question ${qi+1} of ${allQ.length} · Score: ${score}/${answered}`;
+}
+
+function revealFreeform(qi) {
+  document.getElementById('expl_' + qi).classList.add('show');
+  answered++;
+  document.getElementById('scoreDisplay').textContent = `Question ${qi+1} of ${allQ.length} · Score: ${score}/${answered}`;
+}
+
+function nextQ() {
+  idx++;
+  if (idx >= allQ.length) { showResults(); return; }
+  showQuestion(idx);
+}
+
+function showResults() {
+  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+  const pct = answered > 0 ? Math.round(score/answered*100) : 0;
+  document.getElementById('finalScore').textContent = pct + '%';
+  let grade = pct >= 90 ? 'Outstanding!' : pct >= 70 ? 'Great work!' : pct >= 50 ? 'Good effort — keep studying!' : 'Review the material and try again.';
+  document.getElementById('gradeText').textContent = grade + ` (${score}/${answered} correct)`;
+  document.getElementById('resultsCard').style.display = 'block';
+  document.getElementById('progressFill').style.width = '100%';
+  // Save to localStorage for dashboard
+  try {
+    const sessions = JSON.parse(localStorage.getItem('sf_quiz_sessions') || '[]');
+    sessions.push({ date: new Date().toISOString(), score, total: answered, pct });
+    localStorage.setItem('sf_quiz_sessions', JSON.stringify(sessions));
+  } catch(e) {}
+}
+
+function restart() {
+  document.getElementById('resultsCard').style.display = 'none';
+  init();
+}
+
+init();
+</script>
+</body>
+</html>
